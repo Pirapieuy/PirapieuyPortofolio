@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nama Kamu — Portofolio</title>
+<meta name="description" content="Portofolio pribadi — about me, hobi, organisasi, dan proyek.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ NOISE OVERLAY ============ -->
+<div class="noise"></div>
+
+<!-- ============ PROGRESS BAR ============ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <a href="#home" class="nav-logo">Pirap<span>ieuy</span></a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#home" class="nav-link active-link">Home</a>
+    <a href="#about" class="nav-link">Tentang</a>
+    <a href="#hobi" class="nav-link">Hobi</a>
+    <a href="#organisasi" class="nav-link">Organisasi</a>
+    <a href="#proyek" class="nav-link">Proyek</a>
+    <a href="#kontak" class="nav-link">Kontak</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text" data-reveal>
+      <p class="hero-eyebrow">— Halo, selamat datang di ruang saya</p>
+      <h1 class="hero-name">Mochamad Rafi<br><span class="outline-text">Pirapieuy</span></h1>
+      <p class="hero-tagline">Front-End Developer &amp; Penikmat Desain Minimalis.<br class="br-desktop"> Membangun sesuatu yang rapi, satu piksel pada satu waktu.</p>
+      <div class="hero-actions">
+        <a href="#proyek" class="btn btn-solid">Lihat Proyek</a>
+        <a href="#kontak" class="btn btn-outline">Hubungi Saya</a>
+      </div>
+    </div>
+
+    <div class="hero-photo" data-reveal>
+      <div class="photo-frame">
+        <!-- Ganti src di bawah dengan foto kamu, misal: images/profile.jpg -->
+        <img src="images/profile.jpg" alt="Foto profil" class="photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M4 7h3l2-2h6l2 2h3v12H4z"/>
+            <circle cx="12" cy="13" r="3.5"/>
+          </svg>
+          <span>Taruh foto kamu di<br><code>images/profile.jpg</code></span>
+        </div>
+      </div>
+      <span class="frame-corner tl"></span>
+      <span class="frame-corner tr"></span>
+      <span class="frame-corner bl"></span>
+      <span class="frame-corner br"></span>
+    </div>
+  </div>
+
+  <a href="#about" class="scroll-cue" aria-label="Gulir ke bawah">
+    <span></span>
+    Scroll
+  </a>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="section-head" data-reveal>
+    <p class="eyebrow">01 — Tentang</p>
+    <h2>Tentang Saya</h2>
+  </div>
+
+  <div class="about-grid">
+    <p class="about-text" data-reveal>
+      Saya seorang mahasiswa/profesional yang tertarik pada dunia teknologi, khususnya pengembangan web
+      dan desain antarmuka. Saya senang mempelajari hal baru, mencoba pendekatan berbeda dalam
+      menyelesaikan masalah, dan percaya bahwa detail kecil — jarak antar elemen, pemilihan warna,
+      kerapian kode — adalah yang membedakan karya biasa dari karya yang benar-benar matang.
+      Di luar layar, saya aktif berorganisasi dan menekuni beberapa hobi yang menyeimbangkan sisi
+      teknis dan kreatif saya.
+      <br><br>
+      Ganti paragraf ini dengan ceritamu sendiri ya — tulis dengan gaya bahasamu.
+    </p>
+
+    <div class="about-stats" data-reveal>
+      <div class="stat-card">
+        <span class="stat-number">01</span>
+        <span class="stat-label">Fokus utama<br>Front-End Development</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">02</span>
+        <span class="stat-label">Sedang belajar<br>UI/UX &amp; Animasi Web</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">03</span>
+        <span class="stat-label">Prinsip kerja<br>Simple, Rapi, Konsisten</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOBI & MINAT ============ -->
+<section class="section section-alt" id="hobi">
+  <div class="section-head" data-reveal>
+    <p class="eyebrow">02 — Hobi &amp; Minat</p>
+    <h2>Di Luar Layar Kode</h2>
+  </div>
+
+  <div class="hobi-grid">
+
+    <div class="hobi-card" data-reveal>
+      <div class="hobi-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5z"/>
+          <path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5z"/>
+        </svg>
+      </div>
+      <h3>Membaca</h3>
+      <p>Buku non-fiksi &amp; artikel teknologi jadi bacaan favorit tiap minggu.</p>
+    </div>
+
+    <div class="hobi-card" data-reveal>
+      <div class="hobi-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <polyline points="4 17 10 11 4 5"/>
+          <line x1="12" y1="19" x2="20" y2="19"/>
+        </svg>
+      </div>
+      <h3>Coding</h3>
+      <p>Membangun proyek kecil untuk mengasah logika dan mencoba tools baru.</p>
+    </div>
+
+    <div class="hobi-card" data-reveal>
+      <div class="hobi-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+      </div>
+      <h3>Musik</h3>
+      <p>Menemani waktu fokus dengan playlist instrumental &amp; lo-fi.</p>
+    </div>
+
+    <div class="hobi-card" data-reveal>
+      <div class="hobi-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <rect x="3" y="7" width="18" height="12" rx="2"/>
+          <circle cx="12" cy="13" r="3.2"/>
+          <path d="M8 7l1.5-2h5L16 7"/>
+        </svg>
+      </div>
+      <h3>Fotografi</h3>
+      <p>Suka mengabadikan momen sederhana lewat sudut pandang yang tak biasa.</p>
+    </div>
+
+    <div class="hobi-card" data-reveal>
+      <div class="hobi-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M3 12h4l2-7 4 14 2-7h6"/>
+        </svg>
+      </div>
+      <h3>Traveling</h3>
+      <p>Menjelajah tempat baru untuk cari inspirasi dan udara segar.</p>
+    </div>
+
+    <div class="hobi-card" data-reveal>
+      <div class="hobi-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <rect x="2" y="6" width="20" height="12" rx="2"/>
+          <line x1="6" y1="12" x2="10" y2="12"/>
+          <line x1="8" y1="10" x2="8" y2="14"/>
+          <circle cx="16" cy="10.5" r="1"/>
+          <circle cx="18.5" cy="13" r="1"/>
+        </svg>
+      </div>
+      <h3>Gaming</h3>
+      <p>Strategy &amp; puzzle games jadi cara favorit untuk melatih problem-solving.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ PENGALAMAN ORGANISASI ============ -->
+<section class="section" id="organisasi">
+  <div class="section-head" data-reveal>
+    <p class="eyebrow">03 — Pengalaman</p>
+    <h2>Perjalanan Organisasi</h2>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item" data-reveal>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <span class="timeline-year">2024 — Sekarang</span>
+        <h3>Ketua Divisi Teknologi Informasi</h3>
+        <p class="timeline-org">Himpunan Mahasiswa / Organisasi Kampus</p>
+        <p>Mengelola website dan sistem informasi internal organisasi, memimpin 5 anggota divisi,
+          serta menjadi penanggung jawab publikasi digital untuk seluruh kegiatan organisasi.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-reveal>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <span class="timeline-year">2023 — 2024</span>
+        <h3>Staff Media &amp; Publikasi</h3>
+        <p class="timeline-org">Komunitas / UKM Kampus</p>
+        <p>Bertanggung jawab atas desain konten media sosial dan dokumentasi setiap acara,
+          membantu meningkatkan engagement akun organisasi.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-reveal>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <span class="timeline-year">2022 — 2023</span>
+        <h3>Anggota Divisi Acara</h3>
+        <p class="timeline-org">Organisasi Sekolah / Kampus</p>
+        <p>Terlibat dalam perencanaan dan eksekusi acara tahunan, berkoordinasi dengan
+          berbagai divisi untuk memastikan acara berjalan lancar.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-reveal>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <span class="timeline-year">2021 — 2022</span>
+        <h3>Volunteer</h3>
+        <p class="timeline-org">Kegiatan Sosial Kampus</p>
+        <p>Ikut serta dalam kegiatan pengabdian masyarakat sebagai langkah awal terjun ke dunia organisasi.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ PROYEK / PORTOFOLIO ============ -->
+<section class="section section-alt" id="proyek">
+  <div class="section-head" data-reveal>
+    <p class="eyebrow">04 — Karya</p>
+    <h2>Proyek &amp; Portofolio</h2>
+  </div>
+
+  <div class="project-grid">
+
+    <article class="project-card featured" data-reveal>
+      <div class="project-media">
+        <div class="project-placeholder">Preview Proyek</div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        </div>
+        <h3>Nama Proyek Utama</h3>
+        <p>Deskripsi singkat proyek — apa masalah yang diselesaikan, teknologi yang dipakai,
+          dan hasil/dampaknya. Ganti dengan proyek terbaikmu.</p>
+        <div class="project-links">
+          <a href="#" class="link-arrow">Live Demo →</a>
+          <a href="#" class="link-arrow">Source Code →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" data-reveal>
+      <div class="project-media">
+        <div class="project-placeholder">Preview Proyek</div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span>React</span><span>Tailwind</span>
+        </div>
+        <h3>Nama Proyek Kedua</h3>
+        <p>Deskripsi singkat proyek kedua yang menunjukkan keahlianmu di sisi lain.</p>
+        <div class="project-links">
+          <a href="#" class="link-arrow">Live Demo →</a>
+          <a href="#" class="link-arrow">Source Code →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" data-reveal>
+      <div class="project-media">
+        <div class="project-placeholder">Preview Proyek</div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span>Figma</span><span>UI/UX</span>
+        </div>
+        <h3>Nama Proyek Ketiga</h3>
+        <p>Bisa juga diisi dengan proyek desain, riset, atau non-coding lainnya.</p>
+        <div class="project-links">
+          <a href="#" class="link-arrow">Live Demo →</a>
+          <a href="#" class="link-arrow">Source Code →</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ KONTAK / FOOTER ============ -->
+<footer class="footer" id="kontak">
+  <div class="footer-inner">
+    <div class="footer-cta" data-reveal>
+      <p class="eyebrow">05 — Kontak</p>
+      <h2>Mari terhubung.</h2>
+      <p class="footer-sub">Terbuka untuk kolaborasi, diskusi proyek, atau sekadar menyapa.</p>
+    </div>
+
+    <div class="footer-socials" data-reveal>
+      <a href="https://github.com/username" target="_blank" rel="noopener" class="social-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.52c0 4.94 3.2 9.13 7.65 10.61.56.1.76-.24.76-.54 0-.27-.01-1.16-.01-2.11-3.11.68-3.77-1.32-3.77-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.48-.28-5.1-1.24-5.1-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .93-.3 3.06 1.14a10.6 10.6 0 0 1 5.58 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.63 5.24-5.13 5.52.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.65.77.54A11.03 11.03 0 0 0 23.02 11.5C23.02 5.24 18.27.5 12 .5z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a href="https://instagram.com/username" target="_blank" rel="noopener" class="social-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+        <span>Instagram</span>
+      </a>
+      <a href="mailto:namamu@email.com" class="social-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>
+        <span>Email</span>
+      </a>
+      <a href="https://linkedin.com/in/username" target="_blank" rel="noopener" class="social-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.9 6 2.5 6S0 4.88 0 3.5 1.1 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.25h4V23h-4V8.25zM8.5 8.25h3.83v2.01h.05c.53-1 1.85-2.06 3.81-2.06 4.08 0 4.83 2.69 4.83 6.18V23h-4v-6.72c0-1.6-.03-3.66-2.23-3.66-2.23 0-2.57 1.74-2.57 3.55V23h-4V8.25z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Nama Kamu. Dibuat dengan HTML, CSS &amp; JavaScript.</p>
+      <button class="to-top" id="toTop" aria-label="Kembali ke atas">↑</button>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
