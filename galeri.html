@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galeri Hobi — Pirapieuy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <style>
+      /* Styling Tambahan Khusus Halaman Galeri */
+      .gallery-header {
+        padding: 100px 5% 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .back-btn {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: currentColor;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 5% 80px;
+      }
+      .gallery-item {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        aspect-ratio: 4/3;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.05);
+      }
+      .gallery-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 15px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        color: #fff;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="noise"></div>
+
+    <div class="gallery-header">
+      <a href="index.html#hobi" class="back-btn">← Kembali ke Utama</a>
+      <p class="eyebrow">Galeri Foto</p>
+      <h1 id="galleryTitle">Kategori Hobi</h1>
+      <p id="galleryDesc">Kumpulan dokumentasi foto dan momen.</p>
+    </div>
+
+    <!-- Container foto galeri -->
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Foto akan dimasukkan lewat JavaScript -->
+    </div>
+
+    <script>
+      // Data foto per hobi
+      const dataHobi = {
+        basket: {
+          judul: "Galeri Basket",
+          deskripsi: "Dokumentasi pertandingan, latihan rutin, dan tim basket.",
+          foto: [
+            { src: "images/basket1.jpg", caption: "My and Bro" },
+            { src: "images/basket2.jpg", caption: "Sparing antar sekolah" }
+          ],
+        },
+        coding: {
+          judul: "Galeri Coding",
+          deskripsi:
+            "Tampilan workspace, setup baris kode, dan pengerjaan proyek.",
+          foto: [
+            { src: "images/coding1.jpg", caption: "in Pinka" },
+            { src: "images/coding2.jpg", caption: "in Podomoro Coffe" },
+            { src: "images/coding3.jpg", caption: "in Semesta Coffe" }
+          ],
+        },
+        musik: {
+          judul: "Galeri Musik",
+          deskripsi:
+            "Koleksi instrumen, playlist favorit, dan studio sederhana.",
+          foto: [{ src: "images/musik1.jpg", caption: "Playlist andalan" }],
+        },
+        fotografi: {
+          judul: "Galeri Fotografi",
+          deskripsi:
+            "Hasil jepretan kamera dari berbagai sudut pandang menarik.",
+          foto: [
+            { src: "images/fotografi1.jpg", caption: "Shot by Oppo a15" },
+            { src: "images/fotografi2.jpg", caption: "Shot by Oppo a15" }
+          ],
+        },
+        traveling: {
+          judul: "Galeri Traveling",
+          deskripsi: "Momen perjalanan menjelajah tempat-tempat baru.",
+          foto: [
+            { src: "images/travel2.jpg", caption: "Petualangan ke alam" },
+            { src: "images/travel1.jpg", caption: "Go to Malang" }
+          ],
+        },
+        desain: {
+          judul: "Galeri Desain Grafis",
+          deskripsi: "Eksplorasi antarmuka, aset visual, dan UI/UX.",
+          foto: [
+            { src: "images/desaingrafis1.jpg", caption: "Promosi Poster" },
+          ],
+        },
+      };
+
+      // Ambil parameter kategori dari URL (?kategori=xxx)
+      const urlParams = new URLSearchParams(window.location.search);
+      const kategori = urlParams.get("kategori");
+
+      const titleEl = document.getElementById("galleryTitle");
+      const descEl = document.getElementById("galleryDesc");
+      const gridEl = document.getElementById("galleryGrid");
+
+      if (kategori && dataHobi[kategori]) {
+        const item = dataHobi[kategori];
+        titleEl.textContent = item.judul;
+        descEl.textContent = item.deskripsi;
+
+        gridEl.innerHTML = item.foto
+          .map(
+            (f) => `
+      <div class="gallery-item">
+        <img src="${f.src}" alt="${f.caption}" onerror="this.src='https://via.placeholder.com/400x300?text=Foto+Belum+Ada'">
+        <div class="gallery-caption">${f.caption}</div>
+      </div>
+    `,
+          )
+          .join("");
+      } else {
+        titleEl.textContent = "Galeri Tidak Ditemukan";
+        descEl.textContent =
+          "Silakan kembali dan pilih kategori hobi yang valid.";
+      }
+    </script>
+  </body>
+</html>
