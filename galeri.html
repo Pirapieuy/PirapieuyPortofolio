@@ -28,7 +28,7 @@
       }
       .gallery-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
         gap: 20px;
         max-width: 1200px;
         margin: 0 auto;
@@ -38,9 +38,16 @@
         position: relative;
         border-radius: 12px;
         overflow: hidden;
-        aspect-ratio: 4/3;
         background: rgba(255, 255, 255, 0.05);
         border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        flex-direction: column;
+      }
+      .img-container {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4/3;
+        overflow: hidden;
       }
       .gallery-item img {
         width: 100%;
@@ -61,6 +68,14 @@
         color: #fff;
         font-size: 0.9rem;
       }
+      .audio-player-container {
+        padding: 12px;
+        background: rgba(0, 0, 0, 0.3);
+      }
+      audio {
+        width: 100%;
+        height: 36px;
+      }
     </style>
   </head>
   <body>
@@ -75,7 +90,7 @@
 
     <!-- Container foto galeri -->
     <div class="gallery-grid" id="galleryGrid">
-      <!-- Foto akan dimasukkan lewat JavaScript -->
+      <!-- Foto & Audio akan dimasukkan lewat JavaScript -->
     </div>
 
     <script>
@@ -85,8 +100,8 @@
           judul: "Galeri Basket",
           deskripsi: "Dokumentasi pertandingan, latihan rutin, dan tim basket.",
           foto: [
-            { src: "images/basket1.jpg", caption: "My and Bro" },
-            { src: "images/basket2.jpg", caption: "Sparing antar sekolah" }
+            { src: "images/basket1.jpeg", caption: "My and Bro" },
+            { src: "images/basket2.jpeg", caption: "Sparing antar sekolah" }
           ],
         },
         coding: {
@@ -94,39 +109,45 @@
           deskripsi:
             "Tampilan workspace, setup baris kode, dan pengerjaan proyek.",
           foto: [
-            { src: "images/coding1.jpg", caption: "in Pinka" },
-            { src: "images/coding2.jpg", caption: "in Podomoro Coffe" },
-            { src: "images/coding3.jpg", caption: "in Semesta Coffe" }
+            { src: "images/coding1.jpeg", caption: "Coding at Pinka" },
+            { src: "images/coding2.jpeg", caption: "Coding at Warkop Podomoro" },
+            { src: "images/coding3.jpeg", caption: "Coding at Semesta Coffee" }
           ],
         },
         musik: {
           judul: "Galeri Musik",
           deskripsi:
-            "Koleksi instrumen, playlist favorit, dan studio sederhana.",
-          foto: [{ src: "images/musik1.jpg", caption: "Playlist andalan" }],
+            "Koleksi instrumen, playlist favorit, dan musik andalan.",
+          foto: [
+            { 
+              src: "images/Greenday.jpg", 
+              caption: "Green Day Basket Case",
+              audioSrc: "audio/BasketCase.mp3" 
+            }
+          ],
         },
         fotografi: {
           judul: "Galeri Fotografi",
           deskripsi:
             "Hasil jepretan kamera dari berbagai sudut pandang menarik.",
           foto: [
-            { src: "images/fotografi1.jpg", caption: "Shot by Oppo a15" },
-            { src: "images/fotografi2.jpg", caption: "Shot by Oppo a15" }
+            { src: "images/fotografi1.jpeg", caption: "Shot on OPPO A15" },
+            { src: "images/fotografi2.jpeg", caption: "Shot on OPPO A15" }
           ],
         },
         traveling: {
           judul: "Galeri Traveling",
           deskripsi: "Momen perjalanan menjelajah tempat-tempat baru.",
           foto: [
-            { src: "images/travel2.jpg", caption: "Petualangan ke alam" },
-            { src: "images/travel1.jpg", caption: "Go to Malang" }
+            { src: "images/travel2.jpeg", caption: "Kedung Minten" },
+            { src: "images/travel1.jpeg", caption: "Go to Malang" }
           ],
         },
         desain: {
           judul: "Galeri Desain Grafis",
           deskripsi: "Eksplorasi antarmuka, aset visual, dan UI/UX.",
           foto: [
-            { src: "images/desaingrafis1.jpg", caption: "Promosi Poster" },
+            { src: "images/desaingrafis1.jpeg", caption: "Promosi Poster" },
           ],
         },
       };
@@ -148,8 +169,20 @@
           .map(
             (f) => `
       <div class="gallery-item">
-        <img src="${f.src}" alt="${f.caption}" onerror="this.src='https://via.placeholder.com/400x300?text=Foto+Belum+Ada'">
-        <div class="gallery-caption">${f.caption}</div>
+        <div class="img-container">
+          <img src="${f.src}" alt="${f.caption}" onerror="this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500&auto=format&fit=crop'">
+          <div class="gallery-caption">${f.caption}</div>
+        </div>
+        ${
+          f.audioSrc
+            ? `<div class="audio-player-container">
+                <audio controls>
+                  <source src="${f.audioSrc}" type="audio/mpeg">
+                  Browser kamu tidak mendukung pemutar audio.
+                </audio>
+              </div>`
+            : ''
+        }
       </div>
     `,
           )
