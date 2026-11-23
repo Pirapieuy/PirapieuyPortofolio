@@ -11,76 +11,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
-
-    <style>
-      /* Styling Tambahan Khusus Halaman Galeri */
-      .gallery-header {
-        padding: 100px 5% 40px;
-        max-width: 1200px;
-        margin: 0 auto;
-      }
-      .back-btn {
-        display: inline-block;
-        margin-bottom: 20px;
-        color: currentColor;
-        text-decoration: none;
-        font-weight: 500;
-      }
-      .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        gap: 20px;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 5% 80px;
-      }
-      .gallery-item {
-        position: relative;
-        border-radius: 12px;
-        overflow: hidden;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        display: flex;
-        flex-direction: column;
-      }
-      .img-container {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 4/3;
-        overflow: hidden;
-      }
-      .gallery-item img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.3s ease;
-      }
-      .gallery-item:hover img {
-        transform: scale(1.05);
-      }
-      .gallery-caption {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        padding: 15px;
-        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
-        color: #fff;
-        font-size: 0.9rem;
-      }
-      .audio-player-container {
-        padding: 12px;
-        background: rgba(0, 0, 0, 0.3);
-      }
-      audio {
-        width: 100%;
-        height: 36px;
-      }
-    </style>
   </head>
   <body>
-    <div class="noise"></div>
-
     <div class="gallery-header">
       <a href="index.html#hobi" class="back-btn">← Kembali ke Utama</a>
       <p class="eyebrow">Galeri Foto</p>
@@ -170,7 +102,7 @@
             (f) => `
       <div class="gallery-item">
         <div class="img-container">
-          <img src="${f.src}" alt="${f.caption}" onerror="this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500&auto=format&fit=crop'">
+          <img src="${f.src}" alt="${f.caption}" onerror="this.style.display='none';">
           <div class="gallery-caption">${f.caption}</div>
         </div>
         ${

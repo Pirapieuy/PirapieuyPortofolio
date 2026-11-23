@@ -6,16 +6,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Navbar: efek saat scroll ---------- */
   const navbar = document.getElementById('navbar');
-  const progressBar = document.getElementById('scrollProgress');
 
   const onScroll = () => {
     navbar.classList.toggle('scrolled', window.scrollY > 20);
-
-    // Progress bar
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    progressBar.style.width = progress + '%';
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -37,7 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---------- Highlight menu aktif sesuai scroll ---------- */
-  const sections = document.querySelectorAll('section[id], header.navbar + section[id]');
   const navItems = document.querySelectorAll('.nav-link');
 
   const sectionObserver = new IntersectionObserver((entries) => {
@@ -51,14 +43,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
 
-  document.querySelectorAll('main section[id], section[id]').forEach(sec => sectionObserver.observe(sec));
+  document.querySelectorAll('section[id]').forEach(sec => sectionObserver.observe(sec));
 
   /* ---------- Reveal animasi saat elemen masuk viewport ---------- */
   const revealEls = document.querySelectorAll('[data-reveal]');
   const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
+    entries.forEach(entry => {
       if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('is-visible'), i * 60);
+        entry.target.classList.add('is-visible');
         revealObserver.unobserve(entry.target);
       }
     });
@@ -66,30 +58,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
   revealEls.forEach(el => revealObserver.observe(el));
 
-  /* ---------- Efek spotlight mengikuti kursor di hero ---------- */
-  const hero = document.querySelector('.hero');
-  if (hero && window.matchMedia('(hover: hover)').matches) {
-    hero.addEventListener('mousemove', (e) => {
-      const rect = hero.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      hero.style.setProperty('--mx', `${x}%`);
-      hero.style.setProperty('--my', `${y}%`);
-      hero.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,0.06), transparent 45%)`;
-      hero.classList.add('spotlight-active');
-    });
-    hero.addEventListener('mouseleave', () => {
-      hero.classList.remove('spotlight-active');
-      hero.style.background = '';
-    });
-  }
+  /* ---------- Kursor titik kecil di desktop ---------- */
+  const cursor = document.createElement('div');
+  cursor.className = 'cursor-dot';
+  document.body.appendChild(cursor);
+
+  const fineMedia = window.matchMedia('(pointer: fine)');
+  let pointerFine = fineMedia.matches;
+  fineMedia.addEventListener('change', m => { pointerFine = m.matches; });
+
+  document.addEventListener('mousemove', e => {
+    if (!pointerFine) return;
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
 
   /* ---------- Tombol kembali ke atas ---------- */
   const toTop = document.getElementById('toTop');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (toTop) {
     toTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     });
-  }
+  });
 
 });

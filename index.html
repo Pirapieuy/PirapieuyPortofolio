@@ -15,12 +15,6 @@
 </head>
 <body>
 
-<!-- ============ NOISE OVERLAY ============ -->
-<div class="noise"></div>
-
-<!-- ============ PROGRESS BAR ============ -->
-<div class="scroll-progress" id="scrollProgress"></div>
-
 <!-- ============ NAVBAR ============ -->
 <header class="navbar" id="navbar">
   <a href="#home" class="nav-logo">Pirap<span>ieuy</span></a>
@@ -41,8 +35,7 @@
 <section class="hero" id="home">
   <div class="hero-inner">
     <div class="hero-text" data-reveal>
-      <p class="hero-eyebrow">— Halo, selamat datang di ruang saya</p>
-      <h1 class="hero-name">Mochamad Rafi<br><span class="outline-text">Pirapieuy</span></h1>
+      <h1 class="hero-name">Mochamad Rafi<br><span>Pirapieuy</span></h1>
       <p class="hero-tagline">Siswa SMKN 1 Boyolangu Jurusan Rekayasa Perangkat Lunak | Web Developer
         <br class="br-desktop"> Masih dalam proses belajar HTML, CSS, PHP, dan basis data. Suka mengeksplorasi pembuatan aplikasi web dan logika pemrograman.</p>
       <div class="hero-actions">
@@ -53,22 +46,14 @@
 
     <div class="hero-photo" data-reveal>
       <div class="photo-frame">
-        <!-- Ganti src di bawah dengan foto kamu, misal: images/profile.jpg -->
         <img src="images/Rafifoto.jpeg" alt="Foto profil" class="photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
         <div class="photo-placeholder">
+          <p>Foto profil belum tersedia.</p>
+          <p>Ganti <code>src</code> dengan <code>images/Rafifoto.jpeg</code>.</p>
         </div>
       </div>
-      <span class="frame-corner tl"></span>
-      <span class="frame-corner tr"></span>
-      <span class="frame-corner bl"></span>
-      <span class="frame-corner br"></span>
     </div>
   </div>
-
-  <a href="#about" class="scroll-cue" aria-label="Gulir ke bawah">
-    <span></span>
-    Scroll
-  </a>
 </section>
 
 <!-- ============ ABOUT ============ -->
@@ -78,8 +63,8 @@
     <h2>Tentang Saya</h2>
   </div>
 
-  <div class="about-grid">
-    <p class="about-text" data-reveal>
+  <div class="about-grid" data-reveal>
+    <p class="about-text">
       Saya siswa Rekayasa Perangkat Lunak di SMKN 1 Boyolangu dengan 
       ketertarikan besar pada dunia software engineering dan pengembangan web.
       Saya selalu bersemangat mendalami logika pemrograman, bereksperimen
@@ -88,18 +73,18 @@
       olahraga.
     </p>
 
-    <div class="about-stats" data-reveal>
-      <div class="stat-card">
-        <span class="stat-number">01</span>
-        <span class="stat-label">Fokus utama<br>Web Development / Logic & Structure</span>
+    <div class="fact-strip">
+      <div class="fact">
+        <span class="fact-kind mono">Fokus utama</span>
+        <span class="fact-value">Web Development / Logic &amp; Structure</span>
       </div>
-      <div class="stat-card">
-        <span class="stat-number">02</span>
-        <span class="stat-label">Sedang belajar<br>Full-Stack Basics & Database Management</span>
+      <div class="fact">
+        <span class="fact-kind mono">Sedang belajar</span>
+        <span class="fact-value">Full-Stack Basics &amp; Database Management</span>
       </div>
-      <div class="stat-card">
-        <span class="stat-number">03</span>
-        <span class="stat-label">Prinsip kerja<br>Logis, Rapi, Terstruktur</span>
+      <div class="fact">
+        <span class="fact-kind mono">Prinsip kerja</span>
+        <span class="fact-value">Logis, Rapi, Terstruktur</span>
       </div>
     </div>
   </div>
@@ -202,12 +187,12 @@
     <h2>Perjalanan Organisasi</h2>
   </div>
 
-  <div class="timeline">
+  <div class="timeline" data-reveal>
 
-    <div class="timeline-item" data-reveal>
+    <div class="timeline-item">
       <div class="timeline-dot"></div>
       <div class="timeline-content">
-        <span class="timeline-year">2025 — Sekarang</span>
+        <span class="timeline-year mono">2025 — Sekarang</span>
         <h3>Wakil Ketua OSIS 2</h3>
         <p class="timeline-org">OSIS SMKN 1 Boyolangu</p>
         <p>Membantu memimpin dan mengoordinasikan jalannya program kerja seluruh divisi, membimbing anggota,
@@ -215,10 +200,10 @@
       </div>
     </div>
 
-    <div class="timeline-item" data-reveal>
+    <div class="timeline-item">
       <div class="timeline-dot"></div>
       <div class="timeline-content">
-        <span class="timeline-year">2025 — Sekarang</span>
+        <span class="timeline-year mono">2025 — Sekarang</span>
         <h3>Sekretaris</h3>
         <p class="timeline-org">IPNU IPPNU Ranting Wates</p>
         <p>Mengelola seluruh administrasi organisasi, pencatatan agenda, penyusunan surat-menyurat, 
@@ -226,10 +211,10 @@
       </div>
     </div>
 
-    <div class="timeline-item" data-reveal>
+    <div class="timeline-item">
       <div class="timeline-dot"></div>
       <div class="timeline-content">
-        <span class="timeline-year">—</span>
+        <span class="timeline-year mono">—</span>
         <h3>Wakil Ketua Pelaksana</h3>
         <p class="timeline-org">EVC 54 Diesnatalis ESEMKITA ke-54</p>
         <p>Mendampingi ketua dalam merencanakan dan mengeksekusi perayaan ulang tahun sekolah,
@@ -237,10 +222,10 @@
       </div>
     </div>
 
-    <div class="timeline-item" data-reveal>
+    <div class="timeline-item">
       <div class="timeline-dot"></div>
       <div class="timeline-content">
-        <span class="timeline-year">—</span>
+        <span class="timeline-year mono">—</span>
         <h3>Ketua Pelaksana</h3>
         <p class="timeline-org">Makesta IPNU IPPNU Ranting Wates IV</p>
         <p>Memimpin dan bertanggung jawab penuh atas keseluruhan operasional kegiatan Masa Kesetiaan Anggota (Makesta) ke-IV untuk pengkaderan anggota baru.</p>
@@ -257,56 +242,58 @@
     <h2>Proyek &amp; Portofolio</h2>
   </div>
 
-  <div class="project-grid">
+  <div class="project-grid" data-reveal>
 
-    <article class="project-card featured" data-reveal>
+    <article class="project">
+      <span class="project-num">01</span>
       <div class="project-media">
-        <div class="project-placeholder">Preview Proyek</div>
+        <div class="project-placeholder">Proyek 1 — awaiting screenshot</div>
       </div>
       <div class="project-body">
         <div class="project-tags">
           <span>HTML</span><span>CSS</span><span>JavaScript</span>
         </div>
-        <h3>Nama Proyek Utama</h3>
-        <p>Deskripsi singkat proyek — apa masalah yang diselesaikan, teknologi yang dipakai,
-          dan hasil/dampaknya. Ganti dengan proyek terbaikmu.</p>
+        <h3>— awaiting title</h3>
+        <p class="project-desc">Placeholder slot. Ganti dengan proyek terbaikmu dan unggah tangkapan layar.</p>
         <div class="project-links">
-          <a href="#" class="link-arrow">Live Demo →</a>
-          <a href="#" class="link-arrow">Source Code →</a>
+          <a href="#" class="link-plain">Live Demo</a>
+          <a href="#" class="link-plain">Source Code</a>
         </div>
       </div>
     </article>
 
-    <article class="project-card" data-reveal>
+    <article class="project">
+      <span class="project-num">02</span>
       <div class="project-media">
-        <div class="project-placeholder">Preview Proyek</div>
+        <div class="project-placeholder">Proyek 2 — awaiting screenshot</div>
       </div>
       <div class="project-body">
         <div class="project-tags">
           <span>React</span><span>Tailwind</span>
         </div>
-        <h3>Nama Proyek Kedua</h3>
-        <p>Deskripsi singkat proyek kedua yang menunjukkan keahlianmu di sisi lain.</p>
+        <h3>— awaiting title</h3>
+        <p class="project-desc">Placeholder slot. Ganti dengan proyek terbaikmu dan unggah tangkapan layar.</p>
         <div class="project-links">
-          <a href="#" class="link-arrow">Live Demo →</a>
-          <a href="#" class="link-arrow">Source Code →</a>
+          <a href="#" class="link-plain">Live Demo</a>
+          <a href="#" class="link-plain">Source Code</a>
         </div>
       </div>
     </article>
 
-    <article class="project-card" data-reveal>
+    <article class="project">
+      <span class="project-num">03</span>
       <div class="project-media">
-        <div class="project-placeholder">Preview Proyek</div>
+        <div class="project-placeholder">Proyek 3 — awaiting screenshot</div>
       </div>
       <div class="project-body">
         <div class="project-tags">
           <span>Figma</span><span>UI/UX</span>
         </div>
-        <h3>Nama Proyek Ketiga</h3>
-        <p>Bisa juga diisi dengan proyek desain, riset, atau non-coding lainnya.</p>
+        <h3>— awaiting title</h3>
+        <p class="project-desc">Placeholder slot. Ganti dengan proyek desain, riset, atau non-coding lainnya.</p>
         <div class="project-links">
-          <a href="#" class="link-arrow">Live Demo →</a>
-          <a href="#" class="link-arrow">Source Code →</a>
+          <a href="#" class="link-plain">Live Demo</a>
+          <a href="#" class="link-plain">Source Code</a>
         </div>
       </div>
     </article>
@@ -317,10 +304,9 @@
 <!-- ============ KONTAK / FOOTER ============ -->
 <footer class="footer" id="kontak">
   <div class="footer-inner">
-    <div class="footer-cta" data-reveal>
+    <div class="footer-contact" data-reveal>
       <p class="eyebrow">05 — Kontak</p>
-      <h2>Mari terhubung</h2>
-      <p class="footer-sub">Terbuka untuk kolaborasi, diskusi proyek, atau sekadar menyapa.</p>
+      <p class="footer-line">Terbuka untuk kolaborasi dan diskusi proyek.</p>
     </div>
 
     <div class="footer-socials" data-reveal>
@@ -343,7 +329,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; <span id="year"></span> Mochamad Rafi Nur Alfan. Dibuat dengan HTML, CSS &amp; JavaScript.</p>
+      <p>&copy; <span id="year"></span> Mochamad Rafi Nur Alfan.</p>
       <button class="to-top" id="toTop" aria-label="Kembali ke atas">↑</button>
     </div>
   </div>
